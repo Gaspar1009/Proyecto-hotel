@@ -1,0 +1,2 @@
+package com.hotel.gestion.model;
+import jakarta.persistence.*; import jakarta.validation.constraints.*; @Entity public class Habitacion { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @NotBlank public String numero; @NotBlank public String tipo; @NotNull @Positive public java.math.BigDecimal precio; }

@@ -1,0 +1,212 @@
+{
+  "info": {
+    "name": "Gestion hotelera",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "huespedId",
+      "value": "1"
+    },
+    {
+      "key": "habitacionId",
+      "value": "1"
+    },
+    {
+      "key": "reservaId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Registrar",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/registro",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"email\": \"ana@example.com\",\n  \"password\": \"Prueba123!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ana@example.com\",\n  \"password\": \"Prueba123!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Crear huesped",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/huespedes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"documento\": \"12345\",\n  \"email\": \"ana@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"huespedId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear habitacion",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/habitaciones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": \"101\",\n  \"tipo\": \"Individual\",\n  \"precio\": 150000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"habitacionId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear reserva",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/reservas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huespedId\": \"{{huespedId}}\",\n  \"habitacionId\": \"{{habitacionId}}\",\n  \"fechaEntrada\": \"2026-12-15\",\n  \"fechaSalida\": \"2026-12-18\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"reservaId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reservas",
+        "header": []
+      }
+    },
+    {
+      "name": "Consultar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reservas/{{reservaId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/reservas/{{reservaId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huespedId\": \"{{huespedId}}\",\n  \"habitacionId\": \"{{habitacionId}}\",\n  \"fechaEntrada\": \"2026-12-15\",\n  \"fechaSalida\": \"2026-12-19\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/reservas/{{reservaId}}",
+        "header": []
+      }
+    }
+  ]
+}

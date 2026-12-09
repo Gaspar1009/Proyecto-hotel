@@ -1,0 +1,2 @@
+package com.hotel.gestion.model;
+import jakarta.persistence.*; @Entity public class Usuario { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; public String nombre; @Column(unique=true,nullable=false) public String email; public String passwordHash; }

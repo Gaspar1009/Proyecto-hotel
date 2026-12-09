@@ -1,0 +1,2 @@
+package com.hotel.gestion.model;
+import jakarta.persistence.*; import jakarta.validation.constraints.*; @Entity public class Huesped { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @NotBlank public String nombre; @NotBlank public String documento; @NotBlank public String email; }

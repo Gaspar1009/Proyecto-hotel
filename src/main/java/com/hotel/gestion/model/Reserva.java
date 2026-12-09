@@ -1,0 +1,2 @@
+package com.hotel.gestion.model;
+import jakarta.persistence.*; import jakarta.validation.constraints.*; @Entity public class Reserva { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @NotNull public Long huespedId; @NotNull public Long habitacionId; @NotNull public java.time.LocalDate fechaEntrada; @NotNull public java.time.LocalDate fechaSalida; }
