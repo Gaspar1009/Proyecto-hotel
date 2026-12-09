@@ -1,4 +1,3 @@
--- MySQL 8. Esquema propuesto; configurar DB_URL con este nombre.
 CREATE DATABASE IF NOT EXISTS gestion_hotelera CHARACTER SET utf8mb4;
 USE gestion_hotelera;
 CREATE TABLE IF NOT EXISTS usuario (
